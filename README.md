@@ -12,11 +12,13 @@
 
 ## Android и Android TV
 
-[0.1.0 Preview 1](https://github.com/2kproy/alisa-vpn-releases/releases/tag/android-v0.1.0-preview.1) · Android 7.0 и новее · Нужна подписка АЛИСА VPN
+[0.1.0 Preview 2](https://github.com/2kproy/alisa-vpn-releases/releases/tag/android-v0.1.0-preview.2) · Android 7.0 и новее · Нужна подписка АЛИСА VPN
 
-**[Скачать для большинства телефонов · ARM64 · 26,6 МБ](https://github.com/2kproy/alisa-vpn-releases/releases/download/android-v0.1.0-preview.1/ALISA-VPN-0.1.0-preview.1-arm64-v8a.apk)**
+**[Скачать для большинства телефонов · ARM64 · 26,6 МБ](https://github.com/2kproy/alisa-vpn-releases/releases/download/android-v0.1.0-preview.2/ALISA-VPN-0.1.0-preview.2-arm64-v8a.apk)**
 
-[Скачать универсальный APK · 100,8 МБ](https://github.com/2kproy/alisa-vpn-releases/releases/download/android-v0.1.0-preview.1/ALISA-VPN-0.1.0-preview.1-universal.apk) для планшетов, телевизоров и телефонов с ARM64, ARMv7, x86 или x86_64. Если не знаете архитектуру, выбирайте универсальный файл.
+[Скачать универсальный APK · 100,8 МБ](https://github.com/2kproy/alisa-vpn-releases/releases/download/android-v0.1.0-preview.2/ALISA-VPN-0.1.0-preview.2-universal.apk) для планшетов, телевизоров и телефонов с ARM64, ARMv7, x86 или x86_64. Если не знаете архитектуру, выбирайте универсальный файл.
+
+**Обновление с Preview 1** — установите новый APK поверх предыдущего и нажмите «Обновить серверы». В этой версии исправлена обработка ограничений подписки и улучшено управление с пульта.
 
 > Это тестовый выпуск. Подключение на физических устройствах ещё проверяется. Пока не используйте Preview для чувствительного трафика.
 
@@ -46,7 +48,7 @@
 <a id="verify"></a>
 ## Проверка файла
 
-Сравните SHA-256 своего APK с [контрольными суммами выпуска](https://github.com/2kproy/alisa-vpn-releases/releases/download/android-v0.1.0-preview.1/SHA256SUMS.txt). Если суммы не совпадают или система предупреждает о несовместимой подписи, остановите установку.
+Сравните SHA-256 своего APK с [контрольными суммами выпуска](https://github.com/2kproy/alisa-vpn-releases/releases/download/android-v0.1.0-preview.2/SHA256SUMS.txt). Если суммы не совпадают или система предупреждает о несовместимой подписи, остановите установку.
 
 <details>
 <summary>Проверка на компьютере и сертификат Preview</summary>
