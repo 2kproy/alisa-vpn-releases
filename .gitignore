@@ -1,0 +1,8 @@
+# This repository contains download instructions and artwork only.
+*
+!/.gitattributes
+!/.gitignore
+!/README.md
+!/SECURITY.md
+!/assets/
+!/assets/alisa.png
