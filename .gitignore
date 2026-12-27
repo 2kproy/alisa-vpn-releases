@@ -1,4 +1,4 @@
-# This repository contains download instructions and artwork only.
+# Public release page. Only reviewed documentation and artwork belong here.
 *
 !/.gitattributes
 !/.gitignore
@@ -6,3 +6,6 @@
 !/SECURITY.md
 !/assets/
 !/assets/alisa.png
+!/assets/android-home.png
+!/assets/android-servers.png
+!/assets/android-import.png
