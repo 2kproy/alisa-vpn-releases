@@ -1,0 +1,76 @@
+name: Windows direct download
+
+on:
+  push:
+    branches: [main]
+    paths: [windows/latest.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: windows-direct-download
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Verify the stable release and refresh the download link
+        shell: bash
+        run: |
+          set -euo pipefail
+          api="repos/$GH_REPO"
+          # Read main even for a rerun of an older job.
+          gh api "$api/contents/windows/latest.yml?ref=main" -H 'Accept: application/vnd.github.raw+json' > feed.yml
+          version=$(awk '$1 == "version:" && /^version:/ {print $2}' feed.yml)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="windows-v$version"
+          source="ALISA-VPN-$version-x64.exe"
+          expected="https://github.com/$GH_REPO/releases/download/$tag/$source"
+          grep -Fxq "path: $expected" feed.yml
+          grep -Fxq "  - url: $expected" feed.yml
+          gh api "$api/releases/tags/$tag" > release.json
+          jq -e '(.draft == false) and (.prerelease == false)' release.json >/dev/null
+          gh release download "$tag" --pattern "$source" --output ALISA-VPN.exe
+          sha512=$(openssl dgst -sha512 -binary ALISA-VPN.exe | openssl base64 -A)
+          grep -Fxq "sha512: $sha512" feed.yml
+          grep -Fxq "    sha512: $sha512" feed.yml
+          sha256sum ALISA-VPN.exe > ALISA-VPN.exe.sha256
+          digest="sha256:$(cut -d' ' -f1 ALISA-VPN.exe.sha256)"
+          jq -e --arg name "$source" --arg digest "$digest" 'any(.assets[]; .name == $name and .digest == $digest)' release.json >/dev/null
+          gh api "$api/contents/windows/latest.yml?ref=main" -H 'Accept: application/vnd.github.raw+json' | cmp - feed.yml
+          gh api "$api/releases/tags/latest" > alias.json
+          jq -e '(.draft == false) and (.immutable != true)' alias.json >/dev/null
+
+          # Upload and check the new asset before switching the permanent name.
+          for name in ALISA-VPN.exe ALISA-VPN.exe.sha256; do
+            want="sha256:$(sha256sum "$name" | cut -d' ' -f1)"
+            if jq -e --arg n "$name" --arg d "$want" 'any(.assets[]; .name == $n and .digest == $d)' alias.json >/dev/null; then
+              echo "$name is up to date ($version)"
+              continue
+            fi
+            stage="next-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$name"
+            cp "$name" "$stage"
+            gh release upload latest "$stage"
+            new=$(gh api "$api/releases/tags/latest" | jq -er --arg n "$stage" --arg d "$want" '.assets[] | select(.name == $n and .digest == $d) | .id')
+            old=$(jq -r --arg n "$name" '.assets[] | select(.name == $n) | .id' alias.json)
+            rename_asset() {
+              gh api -X PATCH "$api/releases/assets/$1" -f name="$2" --silent
+            }
+            if [[ -n "$old" ]]; then
+              rename_asset "$old" "previous-$old-$name"
+            fi
+            if ! rename_asset "$new" "$name"; then
+              if [[ -n "$old" ]]; then rename_asset "$old" "$name"; fi
+              exit 1
+            fi
+            gh api "$api/releases/assets/$new" | jq -e --arg n "$name" --arg d "$want" '.name == $n and .digest == $d' >/dev/null
+            if [[ -n "$old" ]]; then gh api -X DELETE "$api/releases/assets/$old" --silent; fi
+          done
