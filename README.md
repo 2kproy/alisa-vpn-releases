@@ -10,6 +10,14 @@
   </p>
 </div>
 
+## Windows x64
+
+**[Скачать установщик · 1.0.10 · 137 МБ](https://github.com/2kproy/alisa-vpn-releases/releases/download/windows-v1.0.10/ALISA-VPN-1.0.10-x64.exe)** · [Что нового](https://github.com/2kproy/alisa-vpn-releases/releases/tag/windows-v1.0.10) · [SHA-256](https://github.com/2kproy/alisa-vpn-releases/releases/download/windows-v1.0.10/SHA256SUMS.txt)
+
+Для установки нужен только файл `.exe`. Закройте предыдущую версию через «Выход» в трее, предварительно отключив VPN. Установите новую версию поверх старой. Windows может запросить права администратора. Установщик пока без цифровой подписи издателя.
+
+**С версии 1.0.10** приложение само загружает обновления с GitHub. Чтобы установить их, нажмите «Перезапустить». На время установки соединение прервётся. Если VPN был включён, после обновления клиент попытается восстановить подключение.
+
 ## Android и Android TV
 
 [0.1.0 Preview 4](https://github.com/2kproy/alisa-vpn-releases/releases/tag/android-v0.1.0-preview.4) · Android 7.0 и новее · Нужна подписка АЛИСА VPN
@@ -50,7 +58,7 @@
 </details>
 
 <a id="install"></a>
-## Первый запуск
+## Первый запуск на Android и Android TV
 
 1. Скачайте один APK и установите **ALISA VPN Preview**. Приложение может работать рядом с основной версией.
 2. Выберите **Добавить подписку**. Вставьте ссылку либо нажмите **Прочитать QR**. На компьютере откройте **Личный кабинет → Подключить телефон**.
@@ -60,14 +68,16 @@
 
 ## Другие платформы
 
-Здесь появятся проверенные версии для Mac, iPhone, iPad, Apple TV, Windows и Linux. Подписаться на новые выпуски можно через **Watch → Custom → Releases**.
+Здесь появятся проверенные версии для Mac, iPhone, iPad, Apple TV и Linux. Подписаться на новые выпуски можно через **Watch → Custom → Releases**.
 
 Автоматические архивы **Source code** на GitHub содержат только материалы этой страницы. Для установки используйте файлы приложения в разделе **Assets**.
 
 <a id="verify"></a>
 ## Проверка файла
 
-Сравните SHA-256 своего APK с [контрольными суммами выпуска](https://github.com/2kproy/alisa-vpn-releases/releases/download/android-v0.1.0-preview.4/SHA256SUMS.txt). Если суммы не совпадают или система предупреждает о несовместимой подписи, остановите установку.
+Для Windows сверьте хеш установщика со [списком SHA-256 для Windows](https://github.com/2kproy/alisa-vpn-releases/releases/download/windows-v1.0.10/SHA256SUMS.txt).
+
+Для Android сравните SHA-256 своего APK с [контрольными суммами выпуска](https://github.com/2kproy/alisa-vpn-releases/releases/download/android-v0.1.0-preview.4/SHA256SUMS.txt). Если суммы не совпадают или система предупреждает о несовместимой подписи, остановите установку.
 
 <details>
 <summary>Проверка на компьютере и сертификат Preview</summary>
