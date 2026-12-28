@@ -12,7 +12,7 @@
 
 ## Windows x64
 
-**[Скачать установщик · 1.0.10 · 137 МБ](https://github.com/2kproy/alisa-vpn-releases/releases/download/windows-v1.0.10/ALISA-VPN-1.0.10-x64.exe)** · [Что нового](https://github.com/2kproy/alisa-vpn-releases/releases/tag/windows-v1.0.10) · [SHA-256](https://github.com/2kproy/alisa-vpn-releases/releases/download/windows-v1.0.10/SHA256SUMS.txt)
+**[Скачать последнюю версию для Windows x64](https://github.com/2kproy/alisa-vpn-releases/releases/download/latest/ALISA-VPN.exe)** · [Все выпуски](https://github.com/2kproy/alisa-vpn-releases/releases) · [SHA-256](https://github.com/2kproy/alisa-vpn-releases/releases/download/latest/ALISA-VPN.exe.sha256)
 
 Для установки нужен только файл `.exe`. Закройте предыдущую версию через «Выход» в трее, предварительно отключив VPN. Установите новую версию поверх старой. Windows может запросить права администратора. Установщик пока без цифровой подписи издателя.
 
@@ -75,7 +75,7 @@
 <a id="verify"></a>
 ## Проверка файла
 
-Для Windows сверьте хеш установщика со [списком SHA-256 для Windows](https://github.com/2kproy/alisa-vpn-releases/releases/download/windows-v1.0.10/SHA256SUMS.txt).
+Для Windows сверьте хеш установщика с [контрольной суммой SHA-256 для Windows](https://github.com/2kproy/alisa-vpn-releases/releases/download/latest/ALISA-VPN.exe.sha256).
 
 Для Android сравните SHA-256 своего APK с [контрольными суммами выпуска](https://github.com/2kproy/alisa-vpn-releases/releases/download/android-v0.1.0-preview.4/SHA256SUMS.txt). Если суммы не совпадают или система предупреждает о несовместимой подписи, остановите установку.
 
