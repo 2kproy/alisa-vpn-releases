@@ -20,7 +20,7 @@
 
 ## Android и Android TV
 
-[0.1.0 Preview 14](https://github.com/2kproy/alisa-vpn-releases/releases/tag/android-v0.1.0-preview.14) · Android 7.0 и новее · Нужна подписка АЛИСА VPN
+[0.1.0 Preview 16](https://github.com/2kproy/alisa-vpn-releases/releases/tag/android-v0.1.0-preview.16) · Android 7.0 и новее · Нужна подписка АЛИСА VPN
 
 **[Скачать для большинства телефонов · ARM64](https://github.com/2kproy/alisa-vpn-releases/releases/download/latest/ALISA-VPN-arm64-v8a.apk)**
 
