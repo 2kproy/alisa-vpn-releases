@@ -1,10 +1,10 @@
-version: 1.0.11
+version: 1.0.12
 minimumClientVersion: 1.0.0
 files:
-  - url: https://github.com/2kproy/alisa-vpn-releases/releases/download/windows-v1.0.11/ALISA-VPN-1.0.11-x64.exe
-    sha512: j/ArAA2rFt/WMSCfsx2OhgATLG+8a3n2ApvrQqMaBsJsLZUdwYf6y3zr9R1RW5ui8gewujxYBpx/ncmHjyfFxw==
-    size: 136753458
+  - url: https://github.com/2kproy/alisa-vpn-releases/releases/download/windows-v1.0.12/ALISA-VPN-1.0.12-x64.exe
+    sha512: /Kre02Q6RtplCAPq1q1lbHpvL3O+IJSTfDHJeRY0PaqWWTkOGbLbKuiuvCxD4nUb+olUlYeaz4b0Mdm+j+2j3Q==
+    size: 136754287
     isAdminRightsRequired: true
-path: https://github.com/2kproy/alisa-vpn-releases/releases/download/windows-v1.0.11/ALISA-VPN-1.0.11-x64.exe
-sha512: j/ArAA2rFt/WMSCfsx2OhgATLG+8a3n2ApvrQqMaBsJsLZUdwYf6y3zr9R1RW5ui8gewujxYBpx/ncmHjyfFxw==
-releaseDate: '2026-12-29T10:58:03.601Z'
+path: https://github.com/2kproy/alisa-vpn-releases/releases/download/windows-v1.0.12/ALISA-VPN-1.0.12-x64.exe
+sha512: /Kre02Q6RtplCAPq1q1lbHpvL3O+IJSTfDHJeRY0PaqWWTkOGbLbKuiuvCxD4nUb+olUlYeaz4b0Mdm+j+2j3Q==
+releaseDate: '2026-12-30T08:07:38.730Z'
