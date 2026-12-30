@@ -1,4 +1,4 @@
-# Public release page. Only reviewed documentation, artwork and the signed update channel belong here.
+# Public release page. Only reviewed documentation, artwork and signed update channels belong here.
 *
 !/.gitattributes
 !/.gitignore
@@ -14,3 +14,5 @@
 !/assets/android-chat.png
 !/android/
 !/android/latest.json
+!/android/client.json
+!/android/legacy.json
